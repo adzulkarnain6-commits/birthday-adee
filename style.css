@@ -36,9 +36,9 @@ section{
     padding:35px;
     border-radius:25px;
     backdrop-filter:blur(18px);
-    background:rgba(255,255,255,.08);
-    border:1px solid rgba(255,255,255,.15);
-    box-shadow:0 10px 40px rgba(0,0,0,.4);
+    background:rgba(0,0,0,0.45);
+    border:1px solid rgba(255,255,255,.2);
+    box-shadow:0 10px 40px rgba(0,0,0,.6);
 }
 
 h1{
@@ -55,7 +55,10 @@ h2{
 p{
     margin-top:20px;
     line-height:1.7;
-    opacity:.95;
+    color:#ffe8f2;
+    font-weight:500;
+    text-shadow:0 1px 8px rgba(0,0,0,.8);
+    opacity:1;
 }
 
 /* Input */
