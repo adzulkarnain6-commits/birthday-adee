@@ -1,131 +1,78 @@
-// =======================
-// PASSWORD
-// =======================
 const PASSWORD = "181206";
 
-// =======================
-// ELEMENT
-// =======================
 const login = document.getElementById("login");
 const gift = document.getElementById("gift");
-const videoPage = document.getElementById("videoPage");
 const ending = document.getElementById("ending");
+const videoPage = document.getElementById("videoPage");
 
-const passwordInput = document.getElementById("password");
+const password = document.getElementById("password");
+const loginBtn = document.getElementById("loginBtn");
+const giftBtn = document.getElementById("giftBtn");
+const loveBtn = document.getElementById("loveBtn");
 const error = document.getElementById("error");
 
-const btnLogin = document.getElementById("btnLogin");
-const openGift = document.getElementById("openGift");
-const loveBtn = document.getElementById("loveBtn");
-
-const music = document.getElementById("music");
 const video = document.getElementById("video");
 
-// =======================
-// LOGIN
-// =======================
-btnLogin.addEventListener("click", () => {
+// Login
+loginBtn.onclick = function(){
 
-    if(passwordInput.value === PASSWORD){
-
-        error.textContent = "";
+    if(password.value === PASSWORD){
 
         login.classList.add("hidden");
         gift.classList.remove("hidden");
 
-        music.volume = 0.3;
-
-        music.play().catch(()=>{});
-
     }else{
 
-        error.textContent = "❌ Password salah, coba ingat lagi ya ❤️";
+        error.innerHTML = "Password salah ❤️";
 
     }
 
-});
+};
 
-// ENTER
-passwordInput.addEventListener("keypress", function(e){
-
-    if(e.key === "Enter"){
-
-        btnLogin.click();
-
-    }
-
-});
-
-// =======================
-// BUKA HADIAH
-// =======================
-openGift.addEventListener("click", ()=>{
+// Buka hadiah
+giftBtn.onclick = function(){
 
     gift.classList.add("hidden");
 
     videoPage.style.display = "flex";
 
-    music.pause();
+    video.play();
 
-    video.play().catch(()=>{});
+};
 
-});
-
-// =======================
-// VIDEO SELESAI
-// =======================
-video.addEventListener("ended", ()=>{
+// Setelah video selesai
+video.onended = function(){
 
     videoPage.style.display = "none";
 
     ending.classList.remove("hidden");
 
-    heartRain();
+};
 
-});
+// Tombol Love
+loveBtn.onclick = function(){
 
-// =======================
-// LOVE BUTTON
-// =======================
-loveBtn.addEventListener("click", ()=>{
+    for(let i=0;i<50;i++){
 
-    heartRain();
+        let heart = document.createElement("div");
 
-});
+        heart.className = "heart";
 
-// =======================
-// HUJAN HATI
-// =======================
-function heartRain(){
+        heart.innerHTML = "❤️";
 
-    for(let i=0;i<80;i++){
+        heart.style.left = Math.random()*100+"vw";
 
-        setTimeout(()=>{
+        heart.style.animationDuration =
+        (2+Math.random()*3)+"s";
 
-            const heart = document.createElement("div");
+        document.body.appendChild(heart);
 
-            heart.className = "heart";
+        setTimeout(function(){
 
-            heart.innerHTML = "❤️";
+            heart.remove();
 
-            heart.style.left = Math.random()*100+"vw";
-
-            heart.style.fontSize =
-            (20+Math.random()*20)+"px";
-
-            heart.style.animationDuration =
-            (3+Math.random()*3)+"s";
-
-            document.body.appendChild(heart);
-
-            setTimeout(()=>{
-
-                heart.remove();
-
-            },6000);
-
-        },i*100);
+        },5000);
 
     }
 
-}
+};
