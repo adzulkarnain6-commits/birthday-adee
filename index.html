@@ -7,18 +7,17 @@
 
     <link rel="stylesheet" href="style.css">
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&family=Great+Vibes&display=swap" rel="stylesheet">
 </head>
 
 <body>
 
-<!-- Halaman Password -->
-<section id="loginPage">
+<!-- HALAMAN LOGIN -->
+<div id="login" class="page">
 
-    <div class="glass">
+    <div class="card">
 
-        <h1>❤️ Happy Birthday ❤️</h1>
+        <h1>Happy Birthday ❤️</h1>
 
         <h2>Ade</h2>
 
@@ -27,11 +26,11 @@
         </p>
 
         <input
-            type="password"
-            id="password"
-            placeholder="Masukkan Password">
+        id="password"
+        type="password"
+        placeholder="Masukkan Password">
 
-        <button onclick="checkPassword()">
+        <button id="btnLogin">
             Buka Surprise 🎁
         </button>
 
@@ -39,49 +38,42 @@
 
     </div>
 
-</section>
+</div>
 
 
-<!-- Loading -->
-<section id="loadingPage">
 
-<div class="center">
+<!-- HALAMAN HADIAH -->
 
-<h2 id="typing"></h2>
+<div id="gift" class="page hidden">
+
+    <div class="card">
+
+        <h1>🎁</h1>
+
+        <h2>Selamat Datang Ade ❤️</h2>
+
+        <p>
+
+        Terima kasih sudah hadir
+        dalam hidupku.
+
+        </p>
+
+        <button id="openGift">
+
+            Buka Hadiah
+
+        </button>
+
+    </div>
 
 </div>
 
-</section>
 
 
-<!-- Tombol Hadiah -->
-<section id="giftPage">
+<!-- VIDEO -->
 
-<div class="giftBox">
-
-<h1>🎁</h1>
-
-<h2>Buka Hadiahmu</h2>
-
-<p>
-Terima kasih sudah hadir dalam hidupku ❤️
-</p>
-
-<button onclick="openGift()">
-
-Buka Sekarang
-
-</button>
-
-</div>
-
-</section>
-
-
-
-<!-- Video -->
-
-<section id="videoPage">
+<div id="videoPage" class="hidden">
 
 <video
 id="video"
@@ -92,40 +84,32 @@ playsinline>
 
 </video>
 
-</section>
+</div>
 
 
 
-<!-- Penutup -->
 
-<section id="endingPage">
+<!-- PENUTUP -->
 
-<div class="ending">
+<div id="ending" class="page hidden">
 
-<h1>
+<div class="card">
 
-Happy Birthday Ade ❤️
-
-</h1>
+<h1>Happy Birthday ❤️</h1>
 
 <p>
 
 Semoga semua doa dan harapanmu
 menjadi kenyataan.
 
-Terima kasih sudah menjadi bagian
-yang begitu berarti dalam hidupku.
-
-Semoga kita selalu diberikan
-kesehatan, kebahagiaan,
-dan banyak momen indah
-untuk dikenang bersama.
+Terima kasih sudah menjadi
+bagian terindah dalam hidupku.
 
 ❤️
 
 </p>
 
-<button onclick="heartRain()">
+<button id="loveBtn">
 
 I LOVE YOU ❤️
 
@@ -133,7 +117,15 @@ I LOVE YOU ❤️
 
 </div>
 
-</section>
+</div>
+
+
+
+<audio id="music">
+
+<source src="hbd.mp3" type="audio/mp3">
+
+</audio>
 
 
 
