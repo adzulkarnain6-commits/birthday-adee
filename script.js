@@ -1,139 +1,104 @@
+// =======================
 // PASSWORD
+// =======================
 const PASSWORD = "181206";
 
+// =======================
 // ELEMENT
-const loginPage = document.getElementById("loginPage");
-const loadingPage = document.getElementById("loadingPage");
-const giftPage = document.getElementById("giftPage");
+// =======================
+const login = document.getElementById("login");
+const gift = document.getElementById("gift");
 const videoPage = document.getElementById("videoPage");
-const endingPage = document.getElementById("endingPage");
+const ending = document.getElementById("ending");
 
-const typing = document.getElementById("typing");
+const passwordInput = document.getElementById("password");
 const error = document.getElementById("error");
 
-const music = document.getElementById("bgMusic");
+const btnLogin = document.getElementById("btnLogin");
+const openGift = document.getElementById("openGift");
+const loveBtn = document.getElementById("loveBtn");
+
+const music = document.getElementById("music");
 const video = document.getElementById("video");
 
+// =======================
+// LOGIN
+// =======================
+btnLogin.addEventListener("click", () => {
 
-// ======================
-// CEK PASSWORD
-// ======================
+    if(passwordInput.value === PASSWORD){
 
-function checkPassword(){
+        error.textContent = "";
 
-    const input = document.getElementById("password").value;
-
-    if(input === PASSWORD){
-
-        loginPage.style.display = "none";
-        loadingPage.style.display = "flex";
-        loadingPage.classList.add("fade");
+        login.classList.add("hidden");
+        gift.classList.remove("hidden");
 
         music.volume = 0.3;
 
-        // browser kadang menolak autoplay
         music.play().catch(()=>{});
 
-        typeText();
-
     }else{
 
-        error.innerHTML = "❌ Password salah, coba ingat lagi ya 🤭";
-
-        navigator.vibrate?.(200);
+        error.textContent = "❌ Password salah, coba ingat lagi ya ❤️";
 
     }
 
-}
+});
 
+// ENTER
+passwordInput.addEventListener("keypress", function(e){
 
+    if(e.key === "Enter"){
 
-// ======================
-// EFEK MENGETIK
-// ======================
-
-const text =
-"Selamat datang Ade ❤️\nAku punya hadiah kecil untukmu...";
-
-let i = 0;
-
-function typeText(){
-
-    if(i < text.length){
-
-        typing.innerHTML += text.charAt(i);
-
-        i++;
-
-        setTimeout(typeText,70);
-
-    }else{
-
-        setTimeout(()=>{
-
-            loadingPage.style.display="none";
-
-            giftPage.style.display="flex";
-
-            giftPage.classList.add("fade");
-
-        },1200);
+        btnLogin.click();
 
     }
 
-}
+});
 
-
-
-// ======================
+// =======================
 // BUKA HADIAH
-// ======================
+// =======================
+openGift.addEventListener("click", ()=>{
 
-function openGift(){
+    gift.classList.add("hidden");
 
-    giftPage.style.display="none";
-
-    videoPage.style.display="flex";
-
-    videoPage.classList.add("fade");
+    videoPage.style.display = "flex";
 
     music.pause();
 
-    video.play();
+    video.play().catch(()=>{});
 
-}
+});
 
-
-
-// ======================
+// =======================
 // VIDEO SELESAI
-// ======================
+// =======================
+video.addEventListener("ended", ()=>{
 
-video.onended = function(){
+    videoPage.style.display = "none";
 
-    videoPage.style.display="none";
-
-    endingPage.style.display="flex";
-
-    endingPage.classList.add("fade");
+    ending.classList.remove("hidden");
 
     heartRain();
 
-}
+});
 
+// =======================
+// LOVE BUTTON
+// =======================
+loveBtn.addEventListener("click", ()=>{
 
+    heartRain();
 
-// ======================
+});
+
+// =======================
 // HUJAN HATI
-// ======================
-
+// =======================
 function heartRain(){
 
-    const container = document.getElementById("hearts");
-
-    let total = 120;
-
-    for(let i=0;i<total;i++){
+    for(let i=0;i<80;i++){
 
         setTimeout(()=>{
 
@@ -146,74 +111,21 @@ function heartRain(){
             heart.style.left = Math.random()*100+"vw";
 
             heart.style.fontSize =
-            (18+Math.random()*30)+"px";
+            (20+Math.random()*20)+"px";
 
             heart.style.animationDuration =
-            (3+Math.random()*4)+"s";
+            (3+Math.random()*3)+"s";
 
-            container.appendChild(heart);
+            document.body.appendChild(heart);
 
             setTimeout(()=>{
 
                 heart.remove();
 
-            },7000);
+            },6000);
 
-        },i*120);
+        },i*100);
 
     }
 
 }
-
-
-
-// ======================
-// ENTER UNTUK LOGIN
-// ======================
-
-document
-.getElementById("password")
-.addEventListener("keypress",function(e){
-
-    if(e.key==="Enter"){
-
-        checkPassword();
-
-    }
-
-});
-
-
-
-
-// ======================
-// LOVE BERKALA
-// ======================
-
-setInterval(()=>{
-
-    if(endingPage.style.display==="flex"){
-
-        const heart=document.createElement("div");
-
-        heart.className="heart";
-
-        heart.innerHTML="❤️";
-
-        heart.style.left=Math.random()*100+"vw";
-
-        heart.style.fontSize=(20+Math.random()*25)+"px";
-
-        heart.style.animationDuration=(4+Math.random()*3)+"s";
-
-        document.body.appendChild(heart);
-
-        setTimeout(()=>{
-
-            heart.remove();
-
-        },7000);
-
-    }
-
-},300);
